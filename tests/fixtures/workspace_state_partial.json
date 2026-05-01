@@ -1,0 +1,59 @@
+{
+  "built_in_variables": [],
+  "variables": [
+    {
+      "accountId": "1234567",
+      "containerId": "98765432",
+      "workspaceId": "11",
+      "variableId": "7",
+      "path": "accounts/1234567/containers/98765432/workspaces/11/variables/7",
+      "fingerprint": "1714500000000",
+      "tagManagerUrl": "https://tagmanager.google.com/#/container/accounts/1234567/containers/98765432/workspaces/11/variables/7",
+      "name": "DLV - user_id",
+      "type": "v",
+      "parameter": [
+        {"key": "dataLayerVersion", "type": "integer", "value": "2"},
+        {"key": "name", "type": "template", "value": "user_id"}
+      ]
+    }
+  ],
+  "triggers": [
+    {
+      "accountId": "1234567",
+      "containerId": "98765432",
+      "workspaceId": "11",
+      "triggerId": "12",
+      "path": "accounts/1234567/containers/98765432/workspaces/11/triggers/12",
+      "fingerprint": "1714500001000",
+      "tagManagerUrl": "https://tagmanager.google.com/#/container/accounts/1234567/containers/98765432/workspaces/11/triggers/12",
+      "name": "CE - signup",
+      "type": "customEvent",
+      "customEventFilter": [
+        {
+          "type": "equals",
+          "parameter": [
+            {"key": "arg1", "type": "template", "value": "signup"},
+            {"key": "arg0", "type": "template", "value": "{{_event}}"}
+          ]
+        }
+      ]
+    }
+  ],
+  "tags": [
+    {
+      "accountId": "1234567",
+      "containerId": "98765432",
+      "workspaceId": "11",
+      "tagId": "33",
+      "path": "accounts/1234567/containers/98765432/workspaces/11/tags/33",
+      "fingerprint": "1714500002000",
+      "tagManagerUrl": "https://tagmanager.google.com/#/container/accounts/1234567/containers/98765432/workspaces/11/tags/33",
+      "name": "Legacy GA tag",
+      "type": "ua",
+      "parameter": [
+        {"key": "trackingId", "type": "template", "value": "UA-OLD-1"}
+      ],
+      "firingTriggerId": ["2147479553"]
+    }
+  ]
+}

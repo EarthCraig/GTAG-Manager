@@ -1,0 +1,40 @@
+# Minimal GA4 setup: one Google Tag config that fires on every page view.
+# Replace the placeholder values before applying:
+#   container.container_id: your GTM container ID (GTM-XXXXXXX)
+#   variables[0].parameter[0].value: your GA4 measurement ID (G-XXXXXXX)
+
+container:
+  account_id: "auto"
+  container_id: "GTM-XXXXXXX"
+  workspace_id: "auto"
+
+built_in_variables:
+  - type: "pageUrl"
+  - type: "pagePath"
+  - type: "pageHostname"
+  - type: "referrer"
+
+variables:
+  - name: "Const - GA4 Measurement ID"
+    type: "c"
+    parameter:
+      - key: "value"
+        type: "template"
+        value: "G-XXXXXXX"
+
+triggers:
+  - name: "All Pages"
+    type: "pageview"
+
+tags:
+  - name: "GA4 - Config"
+    type: "gaawc"
+    parameter:
+      - key: "tagId"
+        type: "template"
+        value: "{{Const - GA4 Measurement ID}}"
+      - key: "sendPageView"
+        type: "boolean"
+        value: "true"
+    firing_trigger_id:
+      - "All Pages"

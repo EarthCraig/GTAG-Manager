@@ -1,0 +1,44 @@
+container:
+  account_id: "auto"
+  container_id: "GTM-XXXXXXX"
+  workspace_id: "auto"
+
+built_in_variables:
+  - type: "pageUrl"
+
+variables:
+  - name: "DLV - user_id"
+    type: "v"
+    parameter:
+      - key: "name"
+        type: "template"
+        value: "user_id"
+      - key: "dataLayerVersion"
+        type: "integer"
+        value: "2"
+
+triggers:
+  - name: "CE - signup"
+    type: "customEvent"
+    custom_event_filter:
+      - type: "equals"
+        parameter:
+          - key: "arg0"
+            type: "template"
+            value: "{{_event}}"
+          - key: "arg1"
+            type: "template"
+            value: "signup"
+
+tags:
+  - name: "GA4 Event - signup"
+    type: "gaawe"
+    parameter:
+      - key: "eventName"
+        type: "template"
+        value: "signup"
+      - key: "measurementId"
+        type: "template"
+        value: "G-XXXXXXX"
+    firing_trigger_id:
+      - "CE - signup"

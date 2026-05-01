@@ -1,0 +1,203 @@
+# GA4 ecommerce setup: pageview config plus purchase and add_to_cart event tags.
+# Builds on ga4-pageview.yaml — same constant variable and config tag, plus
+# data layer variables, custom event triggers, and per-event GA4 tags.
+#
+# Replace before applying:
+#   container.container_id: your GTM container ID
+#   first variable's value: your GA4 measurement ID
+
+container:
+  account_id: "auto"
+  container_id: "GTM-XXXXXXX"
+  workspace_id: "auto"
+
+built_in_variables:
+  - type: "pageUrl"
+  - type: "pagePath"
+  - type: "pageHostname"
+  - type: "referrer"
+
+variables:
+  - name: "Const - GA4 Measurement ID"
+    type: "c"
+    parameter:
+      - key: "value"
+        type: "template"
+        value: "G-XXXXXXX"
+
+  - name: "DLV - user_id"
+    type: "v"
+    parameter:
+      - key: "name"
+        type: "template"
+        value: "user_id"
+      - key: "dataLayerVersion"
+        type: "integer"
+        value: "2"
+
+  - name: "DLV - event_id"
+    type: "v"
+    parameter:
+      - key: "name"
+        type: "template"
+        value: "event_id"
+      - key: "dataLayerVersion"
+        type: "integer"
+        value: "2"
+
+  - name: "DLV - value"
+    type: "v"
+    parameter:
+      - key: "name"
+        type: "template"
+        value: "ecommerce.value"
+      - key: "dataLayerVersion"
+        type: "integer"
+        value: "2"
+
+  - name: "DLV - currency"
+    type: "v"
+    parameter:
+      - key: "name"
+        type: "template"
+        value: "ecommerce.currency"
+      - key: "dataLayerVersion"
+        type: "integer"
+        value: "2"
+
+  - name: "DLV - items"
+    type: "v"
+    parameter:
+      - key: "name"
+        type: "template"
+        value: "ecommerce.items"
+      - key: "dataLayerVersion"
+        type: "integer"
+        value: "2"
+
+triggers:
+  - name: "All Pages"
+    type: "pageview"
+
+  - name: "CE - purchase"
+    type: "customEvent"
+    custom_event_filter:
+      - type: "equals"
+        parameter:
+          - key: "arg0"
+            type: "template"
+            value: "{{_event}}"
+          - key: "arg1"
+            type: "template"
+            value: "purchase"
+
+  - name: "CE - add_to_cart"
+    type: "customEvent"
+    custom_event_filter:
+      - type: "equals"
+        parameter:
+          - key: "arg0"
+            type: "template"
+            value: "{{_event}}"
+          - key: "arg1"
+            type: "template"
+            value: "add_to_cart"
+
+tags:
+  - name: "GA4 - Config"
+    type: "gaawc"
+    parameter:
+      - key: "tagId"
+        type: "template"
+        value: "{{Const - GA4 Measurement ID}}"
+      - key: "sendPageView"
+        type: "boolean"
+        value: "true"
+    firing_trigger_id:
+      - "All Pages"
+
+  - name: "GA4 - Event - purchase"
+    type: "gaawe"
+    parameter:
+      - key: "measurementId"
+        type: "template"
+        value: "{{Const - GA4 Measurement ID}}"
+      - key: "eventName"
+        type: "template"
+        value: "purchase"
+      - key: "eventParameters"
+        type: "list"
+        list:
+          - type: "map"
+            map:
+              - key: "name"
+                type: "template"
+                value: "transaction_id"
+              - key: "value"
+                type: "template"
+                value: "{{DLV - event_id}}"
+          - type: "map"
+            map:
+              - key: "name"
+                type: "template"
+                value: "value"
+              - key: "value"
+                type: "template"
+                value: "{{DLV - value}}"
+          - type: "map"
+            map:
+              - key: "name"
+                type: "template"
+                value: "currency"
+              - key: "value"
+                type: "template"
+                value: "{{DLV - currency}}"
+          - type: "map"
+            map:
+              - key: "name"
+                type: "template"
+                value: "items"
+              - key: "value"
+                type: "template"
+                value: "{{DLV - items}}"
+    firing_trigger_id:
+      - "CE - purchase"
+
+  - name: "GA4 - Event - add_to_cart"
+    type: "gaawe"
+    parameter:
+      - key: "measurementId"
+        type: "template"
+        value: "{{Const - GA4 Measurement ID}}"
+      - key: "eventName"
+        type: "template"
+        value: "add_to_cart"
+      - key: "eventParameters"
+        type: "list"
+        list:
+          - type: "map"
+            map:
+              - key: "name"
+                type: "template"
+                value: "value"
+              - key: "value"
+                type: "template"
+                value: "{{DLV - value}}"
+          - type: "map"
+            map:
+              - key: "name"
+                type: "template"
+                value: "currency"
+              - key: "value"
+                type: "template"
+                value: "{{DLV - currency}}"
+          - type: "map"
+            map:
+              - key: "name"
+                type: "template"
+                value: "items"
+              - key: "value"
+                type: "template"
+                value: "{{DLV - items}}"
+    firing_trigger_id:
+      - "CE - add_to_cart"

@@ -1,0 +1,36 @@
+# Secrets and OAuth artifacts
+token.json
+client_secrets.json
+.env
+.gtm-agent/
+
+# Logs
+*.log
+gtm-agent.log
+
+# Python build artifacts
+dist/
+build/
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+
+# Bytecode and caches
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.ruff_cache/
+.mypy_cache/
+
+# Editor and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
